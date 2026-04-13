@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enfoques y Evolución de la Investigación | Posgrado</title>
+    <!-- Tailwind CSS para estilos rápidos y modernos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Animaciones personalizadas */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .tab-active {
+            border-bottom: 4px solid #4f46e5; /* text-indigo-600 */
+            color: #4f46e5;
+            background-color: #e0e7ff; /* bg-indigo-50 */
+        }
+        .accordion-content {
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            max-height: 0;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-landmark-dome text-indigo-600 text-2xl mr-3"></i>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 hidden sm:block">Programa de Posgrado en Educación</span>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 sm:hidden">Posgrado</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" onclick="changeView('inicio', event)" class="text-slate-600 hover:text-indigo-600 transition">Inicio</a>
+                    <a href="#presentacion" onclick="changeView('presentacion', event)" class="text-slate-600 hover:text-indigo-600 transition">Presentación</a>
+                    <a href="#resultados" onclick="changeView('resultados', event)" class="text-slate-600 hover:text-indigo-600 transition">Resultados de Aprendizaje</a>
+                    <a href="#evaluacion" onclick="changeView('evaluacion', event)" class="text-slate-600 hover:text-indigo-600 transition">Evaluación</a>
+                </div>
+                <!-- Menú Móvil Botón -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-indigo-600 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <a href="#inicio" onclick="changeView('inicio', event)" class="block px-4 py-3 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600">Inicio</a>
+            <a href="#presentacion" onclick="changeView('presentacion', event)" class="block px-4 py-3 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600">Presentación</a>
+            <a href="#resultados" onclick="changeView('resultados', event)" class="block px-4 py-3 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600">Resultados de Aprendizaje</a>
+            <a href="#evaluacion" onclick="changeView('evaluacion', event)" class="block px-4 py-3 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600">Evaluación</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Inicio) -->
+    <section id="inicio" class="view-section min-h-screen flex flex-col justify-center pt-24 pb-12 bg-gradient-to-br from-slate-900 to-indigo-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in">
+            <span class="text-indigo-300 font-semibold tracking-wider uppercase text-sm mb-4 block">Asignatura de Especialidad • 10 SCT • 270 Horas</span>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
+                Enfoques, modelos y evolución histórica de la Investigación en Educación
+            </h1>
+            <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mb-10">
+                Analiza la epistemología, la generación del conocimiento científico y los desafíos contemporáneos de la investigación educativa, con énfasis en Chile y América Latina.
+            </p>
+            <a href="#presentacion" onclick="changeView('presentacion', event)" class="inline-block bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition hover:-translate-y-1">
+                Comenzar <i class="fa-solid fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Sección de Presentación y Objetivos -->
+    <section id="presentacion" class="view-section hidden min-h-screen pt-24 pb-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-center">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <div class="fade-in">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6 border-b-4 border-indigo-600 inline-block pb-2">Presentación de la Asignatura</h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed text-lg">
+                        Esta actividad curricular analiza los enfoques, modelos y la evolución histórica de la investigación, a partir de los conceptos y mecanismos asociados a la generación y transmisión del conocimiento científico. Complementariamente, aborda su desarrollo y desafíos estructurales en el área de la Educación, haciendo un énfasis especial en las realidades de Chile y América Latina.
+                    </p>
+                    <div class="bg-indigo-50 border-l-4 border-indigo-600 p-5 rounded-r-lg shadow-sm mb-6">
+                        <h4 class="font-bold text-indigo-800 flex items-center text-lg"><i class="fa-solid fa-bullseye mr-2"></i> Competencia Transversal</h4>
+                        <p class="text-base text-indigo-900 mt-2">
+                            Desarrollar un marco epistémico y metodológico sólido para comprender críticamente la evolución de la investigación científica en educación, reconociendo la pluralidad de paradigmas y su aplicabilidad en contextos locales, nacionales y globales.
+                        </p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 fade-in">
+                    <!-- Tarjetas de resumen -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-100 text-center hover:shadow-lg transition">
+                        <i class="fa-solid fa-book-journal-whills text-4xl text-blue-500 mb-4"></i>
+                        <h3 class="font-bold text-slate-800">Epistemología</h3>
+                        <p class="text-sm text-slate-500 mt-2">Fundamentos de la generación y transmisión del conocimiento.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-100 text-center hover:shadow-lg transition">
+                        <i class="fa-solid fa-clock-rotate-left text-4xl text-indigo-500 mb-4"></i>
+                        <h3 class="font-bold text-slate-800">Evolución</h3>
+                        <p class="text-sm text-slate-500 mt-2">Historia, revoluciones científicas y cambios de paradigma.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-100 text-center hover:shadow-lg transition">
+                        <i class="fa-solid fa-diagram-project text-4xl text-teal-500 mb-4"></i>
+                        <h3 class="font-bold text-slate-800">Modelos</h3>
+                        <p class="text-sm text-slate-500 mt-2">Estructuras y enfoques metodológicos en la investigación educativa.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-slate-100 text-center hover:shadow-lg transition">
+                        <i class="fa-solid fa-earth-americas text-4xl text-fuchsia-500 mb-4"></i>
+                        <h3 class="font-bold text-slate-800">Contexto Local</h3>
+                        <p class="text-sm text-slate-500 mt-2">Desarrollo y políticas científicas en Chile y América Latina.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenido de lectura extendida (200 palabras) -->
+            <div class="mt-12 fade-in bg-slate-50 p-8 rounded-2xl border border-slate-200">
+                <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center"><i class="fa-solid fa-lightbulb text-indigo-600 mr-3"></i>El Conocimiento como Construcción Histórica y Social</h3>
+                <div class="text-slate-600 leading-relaxed space-y-4 text-justify">
+                    <p>
+                        La investigación educativa no surge en un vacío intelectual; es el producto de una compleja evolución histórica y filosófica. Comprender esta trayectoria es fundamental para cualquier investigador en formación de posgrado. En esta asignatura, nos adentraremos en la filosofía de la ciencia, tomando como uno de los referentes centrales la obra de Thomas Kuhn y su teoría sobre "la estructura de las revoluciones científicas". Aprenderemos cómo los paradigmas de investigación no son verdades estáticas, sino marcos de referencia que nacen, dominan y eventualmente entran en crisis, dando paso a nuevas formas de comprender los fenómenos educativos.
+                    </p>
+                    <p>
+                        Este viaje epistemológico nos permitirá desmitificar la visión puramente positivista y lineal de la ciencia, abrazando la pluralidad metodológica contemporánea. Estudiaremos cómo se transita desde modelos de investigación tradicionales hacia enfoques complejos, dialécticos y socioculturales que responden mejor a la naturaleza multidimensional del ser humano y del acto de educar. Al finalizar este módulo, el estudiante no solo sabrá qué investigar, sino que comprenderá el "desde dónde" está investigando, desarrollando la vigilancia epistemológica necesaria para cuestionar sus propios sesgos y contribuir genuinamente al cuerpo del conocimiento científico global con pertinencia territorial.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Interactiva: Resultados de Aprendizaje -->
+    <section id="resultados" class="view-section hidden min-h-screen pt-24 pb-16 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 fade-in">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-4 border-indigo-600 inline-block pb-2">Ruta de Aprendizaje</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-lg mt-4">Navega por los ejes analíticos para descubrir cómo se articularán las competencias históricas, metodológicas y sociopolíticas del curso.</p>
+            </div>
+
+            <!-- Navegación de Pestañas (3 Módulos) -->
+            <div class="flex flex-wrap justify-center mb-8 border-b border-slate-300 fade-in">
+                <button onclick="showTab('rda1')" id="btn-rda1" class="tab-btn tab-active px-6 py-4 font-semibold text-slate-600 hover:text-indigo-600 transition-colors focus:outline-none rounded-t-lg">
+                    <i class="fa-solid fa-scroll mr-2"></i>RDA 1: Evolución y Paradigmas
+                </button>
+                <button onclick="showTab('rda2')" id="btn-rda2" class="tab-btn px-6 py-4 font-semibold text-slate-600 hover:text-indigo-600 transition-colors focus:outline-none rounded-t-lg">
+                    <i class="fa-solid fa-microscope mr-2"></i>RDA 2: Modelos Analíticos
+                </button>
+                <button onclick="showTab('rda3')" id="btn-rda3" class="tab-btn px-6 py-4 font-semibold text-slate-600 hover:text-indigo-600 transition-colors focus:outline-none rounded-t-lg">
+                    <i class="fa-solid fa-map-location-dot mr-2"></i>RDA 3: Realidad Latinoamericana
+                </button>
+            </div>
+
+            <!-- Contenidos de las Pestañas -->
+            <div class="bg-white rounded-xl shadow-lg p-6 md:p-10 min-h-[350px] fade-in">
+                
+                <!-- Pestaña 1: RDA 1 -->
+                <div id="rda1" class="tab-content">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-indigo-100 p-4 rounded-full mr-4">
+                            <i class="fa-solid fa-scroll text-3xl text-indigo-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800">Desarrollo Histórico de la Ciencia</h3>
+                            <p class="text-slate-500 text-sm mt-1">Analiza críticamente los hitos históricos y las revoluciones científicas que han moldeado la investigación en educación.</p>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-6 mt-8">
+                        <div class="bg-slate-50 p-5 rounded-lg border-t-4 border-blue-500 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Conceptual</h4>
+                            <p class="text-sm text-slate-600">Comprende la estructura de las revoluciones científicas y el concepto de paradigma (Kuhn).</p>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-lg border-t-4 border-amber-500 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Procedimental</h4>
+                            <p class="text-sm text-slate-600">Diferencia las bases epistemológicas de los enfoques cuantitativos, cualitativos y mixtos.</p>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-lg border-t-4 border-emerald-500 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Actitudinal</h4>
+                            <p class="text-sm text-slate-600">Valora la historicidad del conocimiento y rechaza los dogmatismos metodológicos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pestaña 2: RDA 2 -->
+                <div id="rda2" class="tab-content hidden">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-teal-100 p-4 rounded-full mr-4">
+                            <i class="fa-solid fa-microscope text-3xl text-teal-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800">Enfoques y Modelos en Educación</h3>
+                            <p class="text-slate-500 text-sm mt-1">Evalúa la pertinencia de distintos modelos investigativos frente a las problemáticas actuales de la educación.</p>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-6 mt-8">
+                        <div class="bg-slate-50 p-5 rounded-lg border-t-4 border-blue-500 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Conceptual</h4>
+                            <p class="text-sm text-slate-600">Identifica los principales diseños metodológicos y sus aplicaciones en ciencias sociales.</p>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-lg border-t-4 border-amber-500 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Procedimental</h4>
+                            <p class="text-sm text-slate-600">Utiliza indicadores bibliométricos para medir el impacto y la calidad de la investigación (Diem & Wolter).</p>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-lg border-t-4 border-emerald-500 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Actitudinal</h4>
+                            <p class="text-sm text-slate-600">Actúa con rigor y probidad académica en el análisis de literatura científica.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pestaña 3: RDA 3 -->
+                <div id="rda3" class="tab-content hidden">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-fuchsia-100 p-4 rounded-full mr-4">
+                            <i class="fa-solid fa-map-location-dot text-3xl text-fuchsia-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800">Contexto y Políticas Científicas</h3>
+                            <p class="text-slate-500 text-sm mt-1">Examina los vínculos entre la investigación educativa, las políticas públicas y los fondos de investigación en Chile y LATAM.</p>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-6 mt-8">
+                        <div class="bg-slate-50 p-5 rounded-lg border-t-4 border-blue-500 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Conceptual</h4>
+                            <p class="text-sm text-slate-600">Comprende la estructura de financiamiento nacional (ej. FONDECYT) y el concepto de universidades de clase mundial (Bernasconi).</p>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-lg border-t-4 border-amber-500 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Procedimental</h4>
+                            <p class="text-sm text-slate-600">Analiza críticamente la relación entre el gobierno de la educación y la producción científica regional (Palamidess).</p>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-lg border-t-4 border-emerald-500 shadow-sm">
+                            <h4 class="font-bold text-slate-800 mb-2">Actitudinal</h4>
+                            <p class="text-sm text-slate-600">Asume un rol ético y de liderazgo frente a las prácticas editoriales (ej. rechazo a revistas predatorias).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenido de lectura extendida (200 palabras) -->
+            <div class="mt-8 fade-in bg-white p-8 rounded-2xl shadow-md border border-slate-100">
+                <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center"><i class="fa-solid fa-network-wired text-indigo-600 mr-3"></i>Geopolítica del Conocimiento: Desafíos en Chile y América Latina</h3>
+                <div class="text-slate-600 leading-relaxed space-y-4 text-justify">
+                    <p>
+                        El tránsito a través de los Resultados de Aprendizaje de esta asignatura trasciende el análisis meramente teórico para adentrarse en la geopolítica del conocimiento. Es imperativo que el investigador moderno no solo domine las herramientas metodológicas (RDA 2), sino que sea profundamente consciente del ecosistema en el cual se inserta (RDA 3). En el contexto específico de América Latina y Chile, la investigación educativa se enfrenta a tensiones particulares: la relación entre la academia y el diseño de políticas públicas, las asimetrías en el financiamiento estatal (como los fondos FONDECYT documentados por Benavente), y el imperativo de transformar a las instituciones locales en universidades con estándares de excelencia mundial.
+                    </p>
+                    <p>
+                        Además, el currículo hace un fuerte hincapié en la ética y la calidad científica frente a las presiones del sistema académico contemporáneo. La alfabetización investigativa requiere que el futuro doctor o magíster sepa navegar y evaluar críticamente el impacto de las publicaciones, discriminando el conocimiento válido de aquel difundido por circuitos editoriales predatorios que corrompen el acceso abierto. En resumen, formar a un investigador en este programa significa cultivar un pensador crítico y situado, capaz de producir conocimiento riguroso que responda auténticamente a las necesidades y crisis educativas de nuestra región.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Metodología y Evaluación -->
+    <section id="evaluacion" class="view-section hidden min-h-screen pt-24 pb-16 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 fade-in">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4 border-b-4 border-indigo-600 inline-block pb-2">Metodología y Evaluación</h2>
+                <p class="text-slate-600 text-lg mt-4">Desglose de las estrategias de enseñanza de posgrado, seminarios, instrumentos de evaluación y recursos bibliográficos clave.</p>
+            </div>
+
+            <!-- Acordeones -->
+            <div class="space-y-4 fade-in max-w-3xl mx-auto">
+                <!-- Acordeón 1 -->
+                <div class="border border-slate-200 rounded-lg overflow-hidden">
+                    <button class="accordion-btn w-full px-6 py-4 text-left bg-slate-50 hover:bg-slate-100 focus:outline-none flex justify-between items-center transition">
+                        <span class="font-semibold text-slate-800 text-lg"><i class="fa-solid fa-chalkboard-user mr-3 text-indigo-600"></i>Estrategias Didácticas (Docencia Directa)</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content bg-white">
+                        <div class="px-6 py-4 text-slate-600 border-t border-slate-100">
+                            <ul class="list-disc list-inside space-y-2">
+                                <li>Seminarios de discusión epistemológica y socrática.</li>
+                                <li>Análisis crítico de la literatura académica y "Journal Clubs".</li>
+                                <li>Debates sobre políticas de investigación y financiamiento en LATAM.</li>
+                                <li>Talleres de introducción a herramientas cienciométricas.</li>
+                                <li>Trabajo autónomo de revisión sistemática y escritura académica (178 horas).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acordeón 2 -->
+                <div class="border border-slate-200 rounded-lg overflow-hidden">
+                    <button class="accordion-btn w-full px-6 py-4 text-left bg-slate-50 hover:bg-slate-100 focus:outline-none flex justify-between items-center transition">
+                        <span class="font-semibold text-slate-800 text-lg"><i class="fa-solid fa-clipboard-check mr-3 text-indigo-600"></i>Ponderaciones de Evaluación</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content bg-white">
+                        <div class="px-6 py-4 text-slate-600 border-t border-slate-100">
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center border-b pb-2">
+                                    <span>Ensayo Crítico (Paradigmas y Epistemología)</span>
+                                    <span class="font-bold text-indigo-700">30%</span>
+                                </div>
+                                <div class="flex justify-between items-center border-b pb-2">
+                                    <span>Análisis de Impacto / Revisión Bibliométrica</span>
+                                    <span class="font-bold text-indigo-700">30%</span>
+                                </div>
+                                <div class="flex justify-between items-center border-b pb-2">
+                                    <span>Defensa y Presentación de Artículo de Revisión (Estado del Arte)</span>
+                                    <span class="font-bold text-indigo-700 text-xl">40%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acordeón 3 -->
+                <div class="border border-slate-200 rounded-lg overflow-hidden">
+                    <button class="accordion-btn w-full px-6 py-4 text-left bg-slate-50 hover:bg-slate-100 focus:outline-none flex justify-between items-center transition">
+                        <span class="font-semibold text-slate-800 text-lg"><i class="fa-solid fa-book mr-3 text-indigo-600"></i>Bibliografía Fundamental</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content bg-white">
+                        <div class="px-6 py-4 text-sm text-slate-600 border-t border-slate-100">
+                            <ul class="space-y-3">
+                                <li><strong>Kuhn, T. (2013).</strong> <em>La estructura de las revoluciones científicas.</em> Fondo de Cultura Económica.</li>
+                                <li><strong>Benavente, J., et al. (2014).</strong> <em>The impact of national research funds... the Chilean Fondecyt.</em> Research Policy.</li>
+                                <li><strong>Bernasconi, A. (2011).</strong> <em>Private and world-class research universities: the case of Chile.</em> World Bank.</li>
+                                <li><strong>Diem, A., & Wolter, S. (2013).</strong> <em>The use of bibliometric to measure research performance in educational sciences.</em></li>
+                                <li><strong>Palamidess, M., et al. (2014).</strong> <em>El desarrollo de la investigación educativa y sus vínculos con el gobierno de la educación en América Latina.</em></li>
+                                <li><strong>Perines, H., & Campaña, K. (2019).</strong> <em>La alfabetización de los futuros docentes en investigación educativa.</em></li>
+                                <li><strong>Garfield, E. (1972).</strong> <em>Citation analysis as a tool in journal evaluation.</em> Science.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenido de lectura extendida (200 palabras) -->
+            <div class="mt-12 fade-in bg-slate-900 text-slate-300 p-8 rounded-2xl shadow-lg border border-slate-800">
+                <h3 class="text-xl font-bold text-white mb-4 flex items-center"><i class="fa-solid fa-scale-balanced text-indigo-400 mr-3"></i>La Evaluación como Diálogo Científico (Peer-Review)</h3>
+                <div class="leading-relaxed space-y-4 text-justify">
+                    <p>
+                        A un nivel de posgrado (magíster y doctorado), la evaluación abandona definitivamente las dinámicas reproductivas y memorísticas para adoptar la forma y el rigor del trabajo científico profesional. La estructura evaluativa de este curso está diseñada para sumergir al estudiante directamente en las prácticas comunicativas de la comunidad académica internacional. El desarrollo del "Ensayo Crítico Epistemológico" (30%) exige una prosa madura y argumentativa, donde el estudiante debe ser capaz de posicionar sus ideas frente a las corrientes paradigmáticas históricas descritas por autores como Thomas Kuhn.
+                    </p>
+                    <p>
+                        Por otro lado, el "Análisis Bibliométrico" (30%) entrena una habilidad esencial en el contexto contemporáneo, citada por Diem & Wolter: la capacidad de usar métricas objetivas (análisis de citas, cuartiles, impacto) para evaluar la calidad y relevancia de la literatura, evitando caer en las trampas de las revistas predatorias. Finalmente, el hito culminante consiste en la estructuración y defensa oral de un Artículo de Revisión (40%). Esta instancia funciona como un simulacro real de "Peer-Review" (Revisión por Pares) o de defensa de tesis, donde el investigador expone sus hallazgos, justifica sus decisiones metodológicas y demuestra que posee el criterio ético y científico requerido para graduarse de este programa.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <i class="fa-solid fa-graduation-cap text-3xl mb-4 text-slate-500"></i>
+            <p class="mb-2 font-bold text-slate-300">Docentes: Francisca Bernal (UPLA) | Ilich Silva, Catalina Montenegro, Ignacio Soto (ULAGOS) | Roxana Acosta (UA)</p>
+            <p class="text-sm mb-1">Programa Consorciado de Posgrado en Educación</p>
+            <p class="text-sm">Asignatura: Enfoques, modelos y evolución histórica de la investigación</p>
+            <p class="text-xs mt-6 text-slate-600">Desarrollado de forma interactiva - Formato SPA</p>
+        </div>
+    </footer>
+
+    <!-- Lógica JavaScript -->
+    <script>
+        // 1. Lógica para el Menú Móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 2. Lógica para las Pestañas (Tabs)
+        function showTab(tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('tab-active'));
+
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById('btn-' + tabId).classList.add('tab-active');
+        }
+
+        // 3. Lógica para los Acordeones
+        const accordions = document.querySelectorAll('.accordion-btn');
+
+        accordions.forEach(acc => {
+            acc.addEventListener('click', function() {
+                const icon = this.querySelector('.fa-chevron-down');
+                icon.style.transform = icon.style.transform === 'rotate(180deg)' ? 'rotate(0deg)' : 'rotate(180deg)';
+
+                const content = this.nextElementSibling;
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                } else {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                }
+            });
+        });
+
+        // 4. Lógica de Vistas (SPA - Single Page Application)
+        function changeView(viewId, event) {
+            if (event) event.preventDefault();
+
+            // Ocultar todas las secciones principales
+            document.querySelectorAll('.view-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+
+            // Mostrar la sección seleccionada
+            const target = document.getElementById(viewId);
+            if (target) {
+                target.classList.remove('hidden');
+                
+                // Reiniciar animaciones CSS para la vista activa
+                target.querySelectorAll('.fade-in').forEach(el => {
+                    el.style.animation = 'none';
+                    void el.offsetWidth; // Forzar reflow
+                    el.style.animation = null;
+                });
+            }
+
+            // Actualizar URL sin recargar la página
+            if (history.pushState) {
+                history.pushState(null, null, '#' + viewId);
+            } else {
+                location.hash = '#' + viewId;
+            }
+
+            // Cerrar menú móvil si está abierto
+            document.getElementById('mobile-menu').classList.add('hidden');
+            
+            // Ir al inicio de la pantalla
+            window.scrollTo(0, 0);
+        }
+
+        // Inicializar la vista al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.substring(1);
+            if (hash && document.getElementById(hash) && document.getElementById(hash).classList.contains('view-section')) {
+                changeView(hash);
+            } else {
+                changeView('inicio');
+            }
+        });
+
+        // Manejar navegación con botones Atrás/Adelante del navegador
+        window.addEventListener('popstate', () => {
+            const hash = window.location.hash.substring(1);
+            if (hash && document.getElementById(hash) && document.getElementById(hash).classList.contains('view-section')) {
+                changeView(hash);
+            } else {
+                changeView('inicio');
+            }
+        });
+    </script>
+</body>
+</html>
